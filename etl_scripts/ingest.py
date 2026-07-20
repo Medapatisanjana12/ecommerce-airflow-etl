@@ -4,7 +4,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from db import get_connection
+from etl_scripts.db import get_connection
 
 logging.basicConfig(
     level=logging.INFO,
@@ -14,7 +14,7 @@ logging.basicConfig(
 DATA_PATH = Path("data/raw_orders")
 
 
-def ingest():
+def ingest_raw_data():
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -81,4 +81,4 @@ def ingest():
 
 
 if __name__ == "__main__":
-    ingest()
+    ingest_raw_data()

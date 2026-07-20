@@ -3,11 +3,10 @@ from datetime import datetime
 
 import pandas as pd
 
-from db import get_connection
-from data_validation import validate_record
+from etl_scripts.db import get_connection
+from etl_scripts.data_validation import validate_record
 
-
-def transform_data():
+def transform_and_validate_data():
     """
     Reads records from raw_orders,
     validates them,
