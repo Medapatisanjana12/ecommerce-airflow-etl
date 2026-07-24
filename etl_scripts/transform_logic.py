@@ -5,6 +5,9 @@ import pandas as pd
 
 from etl_scripts.db import get_connection
 from etl_scripts.data_validation import validate_record
+def calculate_total_order_value(item_price, quantity):
+    return float(item_price) * int(quantity)
+
 
 def transform_and_validate_data():
     """

@@ -12,6 +12,7 @@ x-airflow-common:
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: mysql+mysqlconnector://airflow:airflow@mysql:3306/airflow_db
 
     AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    PYTHONPATH: /opt/airflow
 
   volumes:
     - ./dags:/opt/airflow/dags
@@ -85,7 +86,7 @@ services:
     container_name: airflow-scheduler
 
     depends_on:
-      - airflow-webserver
+      - airflow-init
 
     command: airflow scheduler
 
